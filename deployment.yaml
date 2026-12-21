@@ -1,0 +1,44 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agrosmart
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: agrosmart
+  template:
+    metadata:
+      labels:
+        app: agrosmart
+    spec:
+      containers:
+        - name: agrosmart
+          image: manasam20/agrosmart:v1
+          imagePullPolicy: Always
+          workingDir: /data
+          command: ["python", "/app/app.py"]
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: agriculture-storage
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: agriculture-storage
+          persistentVolumeClaim:
+            claimName: agrosmart-pvc
