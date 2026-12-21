@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "C:\\Users\\Manasagowda\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+    }
+
     options {
         skipDefaultCheckout()
         disableConcurrentBuilds()
@@ -16,6 +20,13 @@ pipeline {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/Manasa1220/AgroSmart.git'
+            }
+        }
+
+        stage('Verify Docker') {
+            steps {
+                bat 'docker --version'
+                bat 'docker info'
             }
         }
 
