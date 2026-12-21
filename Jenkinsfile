@@ -18,8 +18,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/Manasa1220/AgroSmart.git'
+                git branch: 'main', url: 'https://github.com/Manasa1220/AgroSmart.git'
             }
         }
 
@@ -53,7 +52,8 @@ pipeline {
 
         stage('Health Check') {
             steps {
-                bat 'curl.exe --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:5002/health'
+                sleep time: 10, unit: 'SECONDS'
+                bat 'curl.exe --fail --retry 10 --retry-all-errors --retry-delay 3 --max-time 10 http://localhost:5002/health'
             }
         }
     }
